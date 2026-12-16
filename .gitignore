@@ -1,0 +1,13 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp
+*~
+
+# Logs & local scratch
+*.log
+scratch/
