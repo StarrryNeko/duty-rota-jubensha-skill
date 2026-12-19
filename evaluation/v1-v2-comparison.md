@@ -1,20 +1,37 @@
 # T1–T3 comparison and regression checks
 
-**Role C · 18 December 2026 · Baseline verified, revised generation pending**
+**Role C · 19 December 2026 · v1 archive versus v2.0 at [3e33b99](https://github.com/StarrryNeko/duty-rota-jubensha-skill/commit/3e33b99ad111b4049d32bcacd12c522423c4b686)**
 
-## Eligibility for comparison
+The original Skill at `34bf3e0` and the 17 December snapshot at `548b261` share tree `d9717d3a563012e89b7462f49339973011320ed6`. The revision has tree `7bfb36d8620b22607acda4a1f53e774f12833b02`. All three eight-field [inputs](test-inputs.md) still meet the revised contract. We verified the [original input hashes](day-1-supplement.md) before supplying each case unchanged.
 
-The v1 Skill at [34bf3e0](https://github.com/StarrryNeko/duty-rota-jubensha-skill/tree/34bf3e0/submission/skill/duty-rota-jubensha) and the directory at [548b261](https://github.com/StarrryNeko/duty-rota-jubensha-skill/tree/548b261/submission/skill/duty-rota-jubensha) have the same Git tree, `d9717d3a563012e89b7462f49339973011320ed6`. The two later commits on the Skill branch changed report sections only. A repeated generation at this snapshot would measure variation under v1.0. No revised game or score is recorded here yet.
+## Paired results
 
-Use the [exact inputs and digests](day-1-supplement.md), [archived runs](run-register.md) and [scoring conventions](evaluation-rubric.md). The paired baseline is the [17 December recheck](v1-evidence-review.md). Earlier preliminary scores and the coordinator's separate audit remain distinct. The three D1 probes and held-out T4 do not enter this table.
+The [17 December baseline](v1-evidence-review.md) and [19 December review](v2-evidence-review.md) use the [same six criteria](evaluation-rubric.md). Each cell lists the baseline followed by the revision. These are internal evaluations. The original model and sampling settings are unknown. Differences describe the two samples, with both generator and potentially model changing. See the [run register](v2-run-register.md) for a separate same-model check.
 
-| Pair | B1 /5 | B2 /5 | B3 /7 | B4 /5 | B5 /5 | B6 /3 | v1 /30 | Revised /30 | Change |
-|---|---:|---:|---:|---:|---:|---:|---:|---|---|
-| T1 | 5 | 5 | 5 | 4.5 | 3.5 | 2.5 | 25.5 | Pending | — |
-| T2 | 5 | 5 | 3.5 | 3.5 | 3.5 | 2.5 | 23 | Pending | — |
-| T3 | 5 | 5 | 5.5 | 3.5 | 3.5 | 2.5 | 25 | Pending | — |
+| Input | B1 /5 | B2 /5 | B3 /7 | B4 /5 | B5 /5 | B6 /3 | v1 /30 | v2 /30 | Change |
+|---|---|---|---|---|---|---|---:|---:|---:|
+| T1 | 5 → 5 | 5 → 3.5 | 5 → 3 | 4.5 → 4 | 3.5 → 3 | 2.5 → 2.5 | 25.5 | 21 | −4.5 |
+| T2 | 5 → 3.5 | 5 → 1.5 | 3.5 → 3.5 | 3.5 → 2.5 | 3.5 → 4 | 2.5 → 2.5 | 23 | 17.5 | −5.5 |
+| T3 | 5 → 4.5 | 5 → 5 | 5.5 → 4.5 | 3.5 → 2.5 | 3.5 → 3 | 2.5 → 2 | 25 | 21.5 | −3.5 |
 
-The baseline totals sum to 73.5 out of 90, a mean of 24.5 out of 30. B1 and B2 already reach their maxima. Check for regressions there and for changes in the other four dimensions. Calculate each difference as revised minus baseline only after both entries exist. A missing score has no numeric value.
+The total fell from 73.5 to 60 out of 90. The mean fell from 24.5 to 20 out of 30. The largest aggregate loss was completeness, including T2's missing host sequence. T2's branch selection improved. The mall rules still disagree with their own table, so counting first matches alone overstates the gain.
+
+## What changed for each failure family
+
+References to stages and checks identify the [revised Skill](https://github.com/StarrryNeko/duty-rota-jubensha-skill/tree/3e33b99/submission/skill/duty-rota-jubensha). Case lines below refer to [T1](v2-runs/T1-output.md), [T2](v2-runs/T2-output.md) and [T3](v2-runs/T3-output.md). Baseline tests and original lines follow below.
+
+| Issue | Revision | Result and counterexample |
+|---|---|---|
+| F1 · Incompatible locations | Stage 3, ledger table 3 and check 2 add travel time. | **Observed again.** T2 L68 and L78 put P1 in different rooms at 22:30. T3 L72 passes a negative ten-minute travel margin. T1 lacks sufficient individual intervals for an equivalent calculation. |
+| F2 · Delays | Table 4 and check 3 separate event, delay and duration. | **Observed again** in T1 L605–612. The local sum works for 22:00 only. **Inconclusive** for T2 L89, 350–353, 565 because no card shows the claimed delayed log. T3 L79, 299 and 688 agree on an instant unlock. A non-zero unlock delay is **not exercised** there. |
+| F3 · Disclosure | Table 6, both handout templates and check 4 cover every player-facing field. | **C/R tags absent in this sample.** Counts in the three actual booklet sections fell from 0/27/27 to 0/0/0. The three T2 card-face references disappeared. **Disclosure observed again** in T1 L552–557 and T2 L517–518. Ten P-number labels remain in T2 relationships (L438–536). |
+| F4 · Repetition | Stages 3–4 and check 10 ask for setting-specific names and causes. | **Observed again** for names. Elena Rossi appears in T1 L539 and T3 L577. T3 L552 uses the discouraged Marcus Cole. The motives and routes differ across containment, a hospital killing and a jewellery theft. Three related inputs cannot establish unseen performance. |
+| F5 · Objects and presentation | Table 5, check 8 and a pre-decision checklist separate custody and state. | **Inconclusive** on the earlier badge ambiguity. T1 L359–361 separates fingerprint, expiry and bypass. T2 L96 describes a wiped record while L315–330 present it without recovery. T1 L179 and T3 L244 include readiness checks. T2 has no equivalent host sequence. |
+| F6 · Event drift | Table 2 and check 5 separate dates, events and print times. | **Observed again.** T1 L160–161 lacks the date rollover. T2 L592–593 reverses the order of discovery and blackout. T3 L299, 331–335 calls five minutes immediate. |
+| F7 · Ending coverage | Stage 5, host tables 8–9 and check 9 add first-match priority and personal scoring. | **Mixed.** T2 L263–281 settles 24/24 decisions versus 16/24. T3 L267–278 settles 12/12 by priority versus 9/12, but only 11 agree with the lookup. T1 L193, 201 and 209 still conflict over a tie. Personal scoring remains unreliable in all three. |
+| F8 · Reachable proof | Table 7 and check 6 require permissions, fallback and inference limits. | **Observed again** for proof. T3 L385–386 and 400–401 offer terminal or DM access. Its alleged rebuttals at L709–710 still have no basis in L298–304 and 315–319. T2 L330 explicitly limits an inference that L598 then makes. |
+
+The revised T2 and T3 grids use their own protagonists and evidence decisions. They test analogous categories, not identical fictional events. The original 36 cases below remain historical evidence. Do not interpret the change as an estimate of player behaviour.
 
 ## Additional v1 ending checks on 18 December
 
@@ -51,7 +68,7 @@ Use four or more votes for Victor or for Noah as a representative innocent suspe
 
 Of 12 cells, nine have one ruling, one has none and two have two. Across T2 and T3, **25 of 36** cells give a single ruling. Five leave a gap and six overlap. This is a set of deliberately selected rule combinations. It does not estimate how often players encounter a problem. The counts add evidence for F7 without a second score deduction.
 
-## Comparison criteria for a revised Skill
+## Planned checks from 18 December
 
 | Issue | Baseline observation | Evidence to collect on the matched output |
 |---|---|---|
