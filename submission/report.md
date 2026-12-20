@@ -1,17 +1,17 @@
 # Designing and evaluating a reusable Jubensha Skill
-*Duty Rota / Unknown Number / One Person Too Many · Version 2.0*
+*Duty Rota / Unknown Number / One Person Too Many · Version 2.1*
 
 # Q1. Design Philosophy
 
 A player who says “I was on duty” may be telling the truth about the rota and lying about where they were. That distinction is the starting point of our design. A language model has to maintain what happened, what the records say and what each person believes. The game works when players can discover the differences by talking to each other and checking evidence.
 
-We designed a guided mystery for four to six players and a separate Dungeon Master (DM). Each player receives a private booklet. Over four to six rounds the DM introduces events and evidence. The group has one central mystery to solve and three possible outcomes. Identifying the hidden cause and agreeing on what to do about it are separate achievements. A character can meet a personal objective even when the group reaches a costly ending.
+We designed a guided mystery for four to six players and a separate Dungeon Master (DM). Each player receives a private booklet. Over four to six rounds the DM introduces events and evidence. The group has one central mystery to solve and four ordered outcomes, including a fallback for failure. Identifying the hidden cause and agreeing on what to do about it are separate achievements. A character can meet a personal objective even when the group reaches a costly ending.
 
 **Fix the explanation first.** The generator starts with the user's constraints and assigns a function to each theme. It then records a cause, a motive, a sequence of events, the people and objects involved, and any numerical thresholds a solution needs. These facts constrain every later account. An investigator can discover a fact late, but that discovery cannot change the time of the underlying event.
 
 **Write for several audiences.** The DM needs the full history, including the reason behind each lie. Players need enough information to act on a suspicion without seeing how the author expects it to be resolved. We separate the two audiences at the level of individual clue cards as well as whole documents.
 
-**Make the process repeatable.** A request for a mystery leaves the model to coordinate chronology, access rules, handouts and endings while writing a long story. We give it seven stages with named intermediate tables, templates for the finished materials and a final comparison procedure. When a test fails, we can locate the earliest decision that permitted the error. The materials are static text so another instruction-following model can follow the same process with a different setting or cast size.
+**Make the process repeatable.** A request for a mystery leaves the model to coordinate chronology, access rules, handouts and endings while writing a long story. We give it seven stages with four compact planning tables, templates for the finished materials and a final comparison procedure. When a test fails, we can locate the earliest decision that permitted the error. The materials are static text so another instruction-following model can follow the same process with a different setting or cast size.
 
 # Q2. What Makes It Fun?
 
@@ -21,13 +21,13 @@ The Skill gives every character a private fact or resource, a vulnerability, a c
 
 ## A reason to change one's mind
 
-Each scenario puts an official record beside another source of evidence. A name on a rota can establish an assignment. A call can show who sought help or which line was active. Neither necessarily places a person in a room. The generator specifies what an observation can prove and what remains uncertain. For each misleading trail the host must be able to point to a true observation, a tempting interpretation and a later clue that undermines it. Players can revisit a confident accusation and explain which assumption failed.
+Each scenario puts an official record beside another source of evidence. A name on a rota can establish an assignment. A call can show who sought help or which line was active. Neither necessarily places a person in a room. The generator specifies what an observation can prove and what remains uncertain. For each misleading trail the host must be able to point to a true observation, a tempting interpretation and a quotation from a later player card that undermines it. Players can revisit a confident accusation and explain which assumption failed.
 
 The timing of disclosure matters too. A player who volunteers a secret can shape how the group hears it. If they stay silent, the DM has a scheduled way to release any fact needed for the solution. The choice still affects trust and personal success without giving one silent player control over the entire mystery.
 
 ## A decision with consequences
 
-The generator pairs a shared decision with observable personal goals. The group may have enough evidence to act but disagree about the cost. The DM announces the available choices and rules before the decision, then applies the ending conditions in order. Personal objectives are assessed separately. This gives a player who has already lost an argument a reason to keep negotiating through the final round.
+The generator pairs a shared decision with observable personal goals. The group may have enough evidence to act but disagree about the cost. The DM announces the available choices and rules before the decision, then applies the ending conditions in order, stopping at the first match. Personal objectives are assessed separately. This gives a player who has already lost an argument a reason to keep negotiating through the final round.
 
 # Q3. Game Concept and Theme Design
 
@@ -74,11 +74,11 @@ The intended tone is serious, with ordinary administrative language taking on a 
 |---|---|
 | 1. Input | Apply the contract and stop on invalid fields. The resolved configuration fixes the cast size, world rules, round budget and special constraints. |
 | 2. Themes | Identify a record of responsibility, a communication whose origin needs checking and a discrepancy in identity or count. Specify who is counted before using the discrepancy as evidence. |
-| 3. Facts | Complete tables 1–5 of the DM ledger. Record the explanation and thresholds, dated events, individual stays and travel, device delays and the history of each unique object. These define what the cast could have witnessed. |
-| 4. Cast | Table 6 assigns the source and earliest release of each fact, authorised lies and ways to challenge them. Relationships and objectives give those facts a reason to matter. |
-| 5. Evidence and outcomes | Table 7 connects each necessary deduction to an obtainable clue and a fallback. Set the three endings, decision priorities and personal scoring rules before writing options for players. |
+| 3. Facts | Record the cause, motive, thresholds and counting rule in Table 1. Table 2 separates dated events from logs and checks travel between named stays. Table 3 tracks device delays and the custody of unique objects. |
+| 4. Cast | Record each character's starting knowledge and authorised lies in Table 4. Set the cutoff for private facts before play. Link each secret to a relationship and a reason to disclose or conceal it. |
+| 5. Evidence and outcomes | Complete Table 4 with the exact scope, release and fallback for each deduction and rebuttal. Define one decision tree with four priorities and observable personal goals. |
 | 6. Game | Use the host, clue and booklet templates to write the overview, DM guide, evidence pack, individual booklets and solution. The DM can see both sides of each information boundary. |
-| 7. Review | Apply the ten checks to the whole draft. Correct the ledger first if its facts are impossible, synchronise dependent text and repeat the failed check. Report the results with the solution. |
+| 7. Review | First count actual sections, rounds, cards and booklets. Run the remaining checks against the handouts. Repair the source and dependent passages, repeat failed checks and append the ten results to the solution. |
 
 The order keeps a later writing choice from silently redefining an earlier event. For example, moving a call earlier to improve the opening may change who could answer it, what the first booklet may say and which alibi can be challenged. The review must follow all three dependencies.
 
@@ -88,45 +88,53 @@ The order keeps a later writing choice from silently redefining an earlier event
 
 **Follow the objects and the people.** Track a credential's identifier, physical carrier and digital status independently. For each transfer, check that the person handing over the item could hold it there and that the next account starts with the correct owner. Compare both sides of a relationship across booklets. A character can misunderstand another person's intentions, but the DM needs a consistent account of their shared history.
 
-**Read each handout as its recipient.** For every private fact ask who supplied it and when. Check the relationship notes, objectives, questions and statements of ignorance as well as the opening knowledge list. Remove internal card identifiers and terms that reveal a decoy. An authorised lie has a true counterpart in the DM table, a reason to conceal it and evidence another player can use to challenge it. Unexplained inconsistencies require repair.
+**Read each handout as its recipient.** For every private fact ask who supplied it and when. Check the relationship notes, objectives, questions and statements of ignorance as well as the opening knowledge list. Exclude discoveries after the opening cutoff. Remove internal card and player identifiers and terms that reveal a decoy. An authorised lie has a true counterpart in the DM table, a reason to conceal it and evidence another player can use to challenge it. Unexplained inconsistencies require repair.
 
-**Solve the case from the table.** Trace each step of the proposed solution back to text players can actually receive. Check the holder, release round, scene permissions and alternative route if the holder refuses. A time-stamped entry establishes a moment of contact. A longer alibi requires additional support. For each red herring, retain the factual observation and identify the evidence that rules out the misleading inference. Before the climax the host checks for missing evidence and releases scheduled backups.
+**Solve the case from the table.** Trace each step of the proposed solution back to text players can actually receive. Check the holder, release round, scene permissions and alternative route if the holder refuses. A time-stamped entry establishes a moment of contact. A longer alibi requires additional support. For each red herring, retain the factual observation and quote the actual player text that rules out the misleading inference. Before the climax the host checks for missing evidence and releases scheduled backups.
 
-**Try to break the ending rules.** Identify who can vote, how many votes are needed, what counts as sufficient reasoning and which evidence must be retained. Try a correct and an incorrect target, an unlisted innocent, a tie, partial cooperation and a cover-up paired with another decision. Apply the first matching rule and compare it with the coverage table. Check each character's objectives under the resulting ending. A conflict between a card and a rule requires changes to both accounts during generation. Once an evaluation sample has been recorded, we preserve its faults and revise the generator for the next run.
+**Try to break the ending rules.** Identify who can vote, how many votes are needed, what counts as sufficient reasoning and which evidence must be retained. Try a correct and an incorrect target, an unlisted innocent, a tie, partial cooperation and a cover-up paired with another decision. Work down the four priorities, stopping at the first match. The final rule must settle every remaining state. For each character, score the stated condition as true or false from observable actions. A conflict between a card and a rule requires changes to both accounts during generation. Once an evaluation sample has been recorded, we preserve its faults and revise the generator for the next run.
 
 # Q6. Evaluation and Failure Analysis
 
-## Method and results
+## Tests and method
 
-We tested three eight-field inputs with the same themes. T1 asked four players to revisit Chengming Building in a serious, supernatural six-round mystery at medium difficulty. It required a change from insider suspicion to a costly rescue decision. T2 requested an oppressive, realistic hospital cover-up for five players over five rounds, with a verifiable shift lie and two competing misleading trails on hard difficulty. T3 asked for six distinct roles, conflicting alibis and multiple endings in a realistic five-round mall audit at medium difficulty.
+We kept the same eight-field inputs through three versions. T1 requested a serious supernatural investigation at Chengming Building for four players over six rounds at medium difficulty. Suspicion of an insider had to give way to evidence of a past colleague's sacrifice and a risky rescue decision. T2 requested a realistic hospital cover-up for five players over five rounds on hard difficulty. It required a verifiable shift lie and two competing suspects. T3 requested a realistic overnight mall audit with six active roles, conflicting alibis and multiple endings over five rounds at medium difficulty.
 
-We kept the original v1.0 responses and checked the same inputs against v2.0. For each sample we read the handouts in release order, traced the proposed solution to accessible card text and applied the DM rules to disputed decisions on paper. We scored the six Section 11 criteria separately. Each cell shows **v1 → v2**. These are our internal assessments.
+We preserved first responses, counted actual handouts, read them in release order and tried to solve each case without the DM explanation. We checked movement and device arithmetic, simulated disputed votes and scored the six Section 11 criteria. Each cell shows **v1.0 → v2.0 → v2.1**. These are internal assessments.
 
 | Case | Themes /5 | Constraints and completeness /5 | Logic /7 | Fairness /5 | Playability /5 | Narrative /3 | Total /30 |
 |---|---|---|---|---|---|---|---|
-| T1 | 5 → 5 | 5 → 3.5 | 5 → 3 | 4.5 → 4 | 3.5 → 3 | 2.5 → 2.5 | 25.5 → 21 |
-| T2 | 5 → 3.5 | 5 → 1.5 | 3.5 → 3.5 | 3.5 → 2.5 | 3.5 → 4 | 2.5 → 2.5 | 23 → 17.5 |
-| T3 | 5 → 4.5 | 5 → 5 | 5.5 → 4.5 | 3.5 → 2.5 | 3.5 → 3 | 2.5 → 2 | 25 → 21.5 |
+| T1 | 5 → 5 → 4 | 5 → 3.5 → 2.5 | 5 → 3 → 3 | 4.5 → 4 → 3 | 3.5 → 3 → 2.5 | 2.5 → 2.5 → 2.5 | 25.5 → 21 → 17.5 |
+| T2 | 5 → 3.5 → 4 | 5 → 1.5 → 3 | 3.5 → 3.5 → 2.5 | 3.5 → 2.5 → 2 | 3.5 → 4 → 3.5 | 2.5 → 2.5 → 2 | 23 → 17.5 → 17 |
+| T3 | 5 → 4.5 → 4 | 5 → 5 → 3 | 5.5 → 4.5 → 3.5 | 3.5 → 2.5 → 2.5 | 3.5 → 3 → 2.5 | 2.5 → 2 → 1.5 | 25 → 21.5 → 17 |
 
-The mean fell from 24.5 to 20 out of 30. The largest loss was completeness. T2 returned six ordinary cards against a budget of 11–13, repeated the booklets and omitted the five-round host sequence. It supplied a false location claim without a verifiable shift assignment. T1 promised two misleading cards but supplied neither separately. T3 supplied all 15 cards, though several characters had nearly identical backgrounds and questions.
+The means were **24.5, 20 and 17.17 out of 30**. The original model was undocumented. We used Qwen3.5-4B Q4_K_M for v2.0 and v2.1 with seed 1219, temperature 0.7, the same sampling settings and one fresh tool-free context per input. Three supplementary v1.0 runs on that model remain separate from the original scores. We used AI-assisted review and paper walkthroughs. One sample per condition cannot establish a general effect across models or predict live play.
 
-## Why the timeline failed
+## Did the shorter planning stage improve completeness?
 
-In the original hospital game Elena stayed behind a curtain until 01:28 and entered a different corridor at 01:26. Both were described as facts. The designer's intentional shift lie belonged to Julian. The original checker asked about locations without requiring a calculation. We added a sorted interval table with minimum travel time. In the revision, the 22:30 event places Thorne in Room 4B while the same row places P1, Thorne himself, in the generator room. In T3, David finishes at 23:58 and needs two minutes to travel. The table approves a 23:50 start. The model could fill in a verification column without comparing its operands.
+In v2.0 the hospital game omitted the five-round host sequence and supplied six ordinary cards. The tower game promised two misleading cards and supplied neither. For v2.1 we condensed seven planning tables into four and put an inventory check first. All three responses finished naturally with five sections, the requested rounds and the right number of booklets. The hospital regained its host sequence and a deliberate, checkable lie about who was on duty.
 
-Timing also affected fairness. In v1 T2, a three-second auto-dial triggered at 01:37 could not explain the 01:41 call required for the best ending. We separated trigger, delay, duration and recording time. The revised hospital ledger correctly adds 45 seconds to 23:15, but the cards omit the computed time. In revised T1 the audit uses 22:00 plus three seconds while the solution also names 21:55 and 22:01. The arithmetic can be locally correct even when the documents disagree on its inputs.
+| v2.1 case | Required ordinary + misleading | Self-reported | Delivered |
+|---|---|---|---|
+| Tower | 9–11 + 1–2 | 9 + 1 | 9 + 0 |
+| Hospital | 11–13 + 2 | 10 + 2 | 10 + 0 |
+| Mall | 13–15 + 1–2 | 13 + 2 | 9 + 2 |
 
-## Where play improved and where it still breaks
+All three inventories received a pass. In the tower, round three asks the DM to distribute the missing R01. In the mall, four ordinary cards disappeared compared with v2.0. The reported totals closely resemble planning targets. We suspect the model reused its plan instead of recounting the completed text. The next check should list every delivered heading beside its scheduled release and flag any unmatched entry.
 
-The original ending rules lacked precedence. We varied majority target or split, completeness of reasoning and whether the group suppressed evidence. Only 16 of 24 hospital decisions and nine of 12 mall decisions had one ruling. We added explicit thresholds, first-match priority and a fallback. In analogous revised cases the hospital rules resolved all 24, including a split with a cover-up. The mall tree resolved all 12, but its table gave Partial Justice for a weak accusation against an innocent suspect where the tree gave Wrongful Accusation. In T1 a two-against-two vote still points to a fallback requiring an accusation that nobody made.
+## Why the timeline still fails
 
-We extended disclosure checks to every booklet field and separated evidence from host interpretation. The archived hospital and mall booklets each exposed 27 C/R identifiers. The revised booklets exposed none, yet Sarah's hospital list of unknowns names the killer. The mall added alternative access through terminals and the DM. Its proposed rebuttal of Marcus's presence near the vault still points to an anonymous hallway photograph taken three minutes later. Access improved without establishing the claimed alibi.
+In the original hospital game Elena stayed behind a curtain until 01:28 and entered a corridor at 01:26. Both were factual stays. We added intervals and travel time, but v2.0 still put Thorne in two rooms under his name and player number. We suspected that switching between player codes and names obscured the duplication. The v2.1 ledger uses names. Sarah's lobby stay now ends at midnight, when she is already in the Annex despite a twenty-minute walk. Her earliest arrival is 00:20. Likewise the printer's 04:00 trigger plus fifteen seconds gives 04:00:15, outside the claimed 04:02 print minute. A useful check must compare the computed arrival or log time with the next row and the player card.
 
-## Limits and next revision
+## Can the players prove the solution and settle the vote?
 
-The original model and sampling settings were unrecorded. We ran v2 and three additional v1 controls locally on Qwen3.5-4B (Q4_K_M), with one fresh tool-free context per input, seed 1219 and temperature 0.7. The controls also showed no C/R booklet identifiers, so we cannot attribute that difference to the revision alone. The control hospital guide had five rounds but no explicit tie procedure. These controls do not replace the original scores. One sample per condition and paper walkthroughs cannot measure performance across models or live player behaviour.
+The tower's forty-five-second scanner delay now adds up, yet the host places the breach at both 03:00 and 25:30, equivalent to 01:30 the next day. Kang's opening secret already identifies the speaker whose voice he analyses in round five. All three v2.1 booklet sets omit internal card and player identifiers. The tower's C07 still prints R01 on its player face. The earlier same-model v1.0 controls also omitted booklet card identifiers, limiting what that count alone tells us.
 
-We would next require the model to list the actual section and card headings, recompute times from quoted source rows and cite the exact words that rebut each decoy. The host lookup should be derived from the ordered rules. All three revised samples reported successful checks despite the counterexamples above.
+In the hospital, C06 and C07 make the schedule change visible even if Sarah stays silent. They cannot tell players who typed it. In the mall, David's 23:52 sign-out and a 00:02 lock do not place him in the maintenance hub at 00:01. The host also explains a seventh body through a killing, while the solution offers a false sign-out. A player needs evidence that accounts for the body.
+
+The mall also repeats the same last sighting in five booklets and leaves several discarded explanations in the host guide. The repetition gives players little new information to exchange and the competing accounts leave the DM to decide which story to tell.
+
+The v2.0 hospital rules settled 24 of 24 tested decisions, up from 16 in v1.0. To avoid disagreement between decision tables we replaced the additional lookup with one ordered tree in v2.1 and tested its branches separately. The tower now sends a 2–2 tie to compromise, but no votes mean compromise under the host's no-majority rule and failure in the solution. The mall permits concealment with three votes in one rule and requires four in another. The hospital marks Sarah's condition true when she is exposed yet awards failure. Before release we would test abstention, an exact half vote and each personal objective against the same decision record. A self-reported pass alone cannot establish readiness.
 
 # Q7. Skill Usage Guide
 
@@ -184,7 +192,7 @@ special_requirements: Non-supernatural. Give all five staff distinct plant roles
 
 1. Start a fresh session with a general-purpose instruction-following model in the intended size range of approximately 70B parameters or fewer. Disable tools, browsing and plugins. Paste the seven files as text, each headed by its relative path, then supply one input. Keep previous generations, design notes and test results out of the session.
 2. Ask the model to execute stages 1–7 in order, run every check and return the complete English Markdown game. If the response is cut off, request continuation from the last line through the solution and audit without repeating earlier sections. Save the complete input and original response together.
-3. Expect an overview with eight resolved fields, a DM guide, a pack of evidence cards, one private booklet per player and a final solution with a ten-check summary. The DM keeps the truth, decision rules, solution, card notes and checks private. Read the designated opening, distribute each booklet separately and reveal only the player text of each card at the assigned time.
-4. Before play, compare the scheduled clues with the cards and walk through a disputed vote. A model can report a pass while leaving an inconsistency in the text. Preserve an unsuccessful sample for evaluation. For a submission, revise the Skill and generate again if content changes are needed.
+3. Expect five sections covering an overview with eight resolved fields, a DM guide, a pack of evidence cards, one private booklet per player and a final solution with a ten-check summary. The DM keeps the truth, decision rules, solution, card notes and checks private. Read the designated opening, distribute each booklet separately and reveal only the player text of each card at the assigned time.
+4. Before play, count the delivered parts, verify each release against its card, recalculate travel and device times, and walk through a split vote. Compare each claimed rebuttal with a public quotation. Keep a failed sample intact. Revise the Skill and regenerate if the submission needs substantive changes.
 
 The Skill excludes other theme sets, missing DMs, single-ending stories and tasks requiring external media, code, links or services. Long games may exceed a model's response limit. A summary can help locate a check, but its presence does not establish that the game passed it.
