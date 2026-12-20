@@ -1,32 +1,33 @@
-# Character Booklet Template (v2.0 — Player-Safe Format)
+# Character Booklet Template (v2.1 — Player-Safe Format)
 
 > **Booklet Sanitation Rules (Mandatory — Fixes F3)**:
-> - **Zero Internal IDs**: Never write `C01`, `C02`, ..., `R01`, `R02`, `PC1`, or spoiler role tags anywhere in this booklet. Use natural in-world descriptions instead.
-> - **Strict `T_start` Temporal Fence**: Every subsection below—including `Relationships`, `What You Know at Game Start`, `Personal Objectives`, and `Reasons to Interact & Questions to Ask`—may reference **only** events experienced at or before `T_start`. Never hint at clues, calls, or discoveries scheduled for Round 1 or later.
-> - **No Parenthetical Spoilers**: In `Relationships` and `What You Do NOT Know`, state only what the character neutrally perceives or lacks; never add *"not realizing that X secretly..."*.
+> - **Zero Internal Codes**: Never write `C01`+, `R01`+, `P1`–`P6`, `PC1`–`PC6`, or spoiler role tags anywhere in this booklet (including `Relationships`). Always use natural character names and in-world descriptions.
+> - **Strict `<= T_start` Temporal Fence**: Every field below—including `Relationships`, `What You Know`, `Personal Objectives`, and `Questions to Ask`—may mention **only** pre-game (`<= T_start`) facts. Never reference Round 1+ clues or unrevealed identities (e.g., an undiscovered victim/culprit/extra person's name).
+> - **Neutral Gaps Only**: In `What You Do NOT Know`, write open questions without naming the culprit or explaining the hidden twist.
+> - **No Culprit Self-Contradiction & No Boilerplate**: A culprit must not claim ignorance of their own crime (place cover stories only in `Permitted Concealment / Lie Note`). Write a distinct background and distinct questions for every character.
 
 ---
 
 ## Character [N]: [Full Name] — [Public Role]
 
-- **Public Identity**: [Brief summary visible to all players at `T_start`]
-- **Background**: [Relevant pre-game history tying the character to the setting and stakes]
+- **Public Identity**: [Concise summary visible to all players at `T_start`]
+- **Background**: [Distinct pre-game history unique to this character's role and stakes]
 - **Relationships**:
-  - **[Other Character A]**: [Bond, tension, or shared pre-game history — strictly from this character's `T_start` perspective]
-  - **[Other Character B]**: [Bond, tension, or shared pre-game history — strictly from this character's `T_start` perspective]
+  - **[Full Name A]**: [Pre-game bond or tension from this character's `T_start` view — zero `P#` codes, zero spoilers]
+  - **[Full Name B]**: [Pre-game bond or tension from this character's `T_start` view — zero `P#` codes, zero spoilers]
 - **What You Know at Game Start (`<= T_start` Only)**:
-  - [Verified personal knowledge item 1 — exact dates/times matching Canonical Ledger Table 3]
-  - [Verified personal knowledge item 2 — exclusive starting fact or resource]
-- **What You Do NOT Know (Gaps in Your Knowledge)**:
-  - [Neutral statement of gap 1 — zero explanation of the hidden twist]
-  - [Neutral statement of gap 2 — zero explanation of the hidden twist]
+  - [Verified pre-game fact 1 with exact dates/times matching the DM Timeline]
+  - [Exclusive starting fact or resource unique to this character]
+- **What You Do NOT Know (Neutral Gaps)**:
+  - [Neutral gap 1 — e.g., *"You do not know who altered the shift sheet."*]
+  - [Neutral gap 2 — zero culprit names or parenthetical twist explanations]
 - **Your Secret / Information to Hide**:
-  - [Private pre-game secret or vulnerability and why you want to conceal or control its reveal]
+  - [Private pre-game secret or vulnerability]
 - **Personal Objectives**:
-  1. **Primary Objective**: [Concrete, observable goal verifiable under the DM's Personal Objective Scoring Matrix]
-  2. **Secondary Objective**: [Secondary personal or relational goal with clear pass/fail criteria]
+  1. **Primary Objective**: [Observable goal verifiable at climax — no unrevealed identity spoilers]
+  2. **Secondary Objective**: [Distinct personal or relational goal]
 - **Reasons to Interact & Questions to Ask (`<= T_start` Only)**:
-  - [Who to press, what pre-game discrepancy to verify, or what resource to trade — referencing only facts known at `T_start`]
-- **Permitted Concealment / Lie Note** *(Include whenever this character has an authorized lie or omission in Table 6)*:
-  - **What You Actually Know Is True**: [Canonical pre-game fact]
-  - **What You Plan to Claim / Omit**: [Authorized cover story or omission — clearly tagged as intentional deception]
+  - [Role-specific pre-game discrepancy to challenge or resource to trade]
+- **Permitted Concealment / Lie Note** *(Include if this character holds a tagged lie/omission — NEVER write "(Rebutted by C##)" or any `C##`/`R##` tag here; rebutting clues belong ONLY in Section 2)*:
+  - **What You Know Is True**: [Canonical pre-game fact — zero `C##`/`R##` tags]
+  - **What You Claim / Omit**: [Authorized cover story — clearly tagged as intentional deception]

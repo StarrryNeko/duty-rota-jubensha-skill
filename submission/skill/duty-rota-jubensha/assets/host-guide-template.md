@@ -1,77 +1,63 @@
-# DM / Host Guide Template (v2.0 — Deterministic Orchestration)
+# DM / Host Guide Template (v2.1 — Single-Source Deterministic Rules)
 
 ## 1. Full Canonical Truth (DM Only)
-- **Central Truth**: [One concise paragraph explaining the single immutable reality]
-- **Responsible Party / Hidden Cause**: [Specific actor, institutional failure, or genre-consistent force]
-- **Motive / Underlying Conflict**: [Root cause and tonight's escalation]
-- **Method / Exact Causal Sequence**: [Step-by-step sequence with exact timestamps matching Canonical Ledger Tables 2–4]
-- **Theme-Item Structural Roles**:
-  - `Duty Rota`: [Functional role]
-  - `Unknown Number`: [Functional role]
-  - `One Person Too Many`: [Functional role]
+- **Central Truth**: [One concise paragraph stating the single immutable reality]
+- **Responsible Cause & Motive**: [Actor/force + underlying conflict]
+- **Method / Causal Sequence**: [Step-by-step sequence with exact dated timestamps matching Section 2 & Section 3]
+- **Theme-Item Structural Roles**: `Duty Rota`: [...]; `Unknown Number`: [...]; `One Person Too Many`: [...]
 
 ## 2. Dated Canonical Timeline (DM Only)
-| Date & Event Time | Distinct Log / Print Time (if any) | Canonical Event | Exact Location | All Player Locations (`P1`–`Pn`) | Supporting Clue(s) |
+Always use **character full names** (never `P1`–`P6` codes) and include explicit dates across midnight.
+
+| Date & Event Time | Distinct Log / Print Time | Canonical Event | Exact Location | Named Character Locations | Clue(s) |
 |---|---|---|---|---|---|
-| `[Day 1 HH:MM]` | `[None / Day 1 HH:MM]` | `[Event]` | `[Place]` | `P1:..., P2:..., ...` | `[C01, ...]` |
+| `[Day 1 HH:MM]` | `[None / Day 2 HH:MM]` | `[Event]` | `[Place]` | `[Full Name A: Loc; Full Name B: Loc; ...]` | `[C01]` |
 
 ## 3. Starting Situation & Read-Aloud Opening
-> [Short atmospheric opening text read aloud by the DM at `T_start` to launch Round 1. Clearly state any active physical or procedural constraints — e.g., lockdown rules and how authorized searches/requests work.]
+> [Short atmospheric opening read aloud at the exact gameplay start timestamp `T_start` (which must be **at or after** any incident mentioned in this opening, and **strictly before** Round 2+ events). Clearly state any physical/procedural confinement rules and how lawful escorted checks or terminal requests work.]
 
-## 4. Round-by-Round Progression
-For each round (`1` through `round_count`):
+## 4. Round-by-Round Progression (All `round_count` Rounds Required)
+Repeat for every round `1` through `round_count` (never omit rounds; every `C##`/`R##` listed here must exist in Section 3 with the exact same `Available From` round):
 - **Round [k] — [Title / In-World Timeframe]**:
-  - **Public Event / Prompt**: [What happens publicly and any scene-rule changes, e.g., escorted access opens]
-  - **Clues Released**: [Exact Clue IDs, who receives them, and lawful access method]
-  - **Key Discussion Focus**: [What players should debate, cross-check, or confront]
+  - **Public Event / Prompt**: [Public event and any scene-access update]
+  - **Clues Released**: [Exact Clue IDs, recipient/method, lawful access]
+  - **Discussion Focus**: [Key discrepancies to debate]
 
-## 5. DM Guidance & Anti-Soft-Lock Fallback Rules
-- **If players accuse the wrong suspect early**: [How DM responds without spoiling]
-- **If a player refuses to share a crucial secret or blocks a search**: [Exact fallback trigger and round from Canonical Ledger Table 7 so core solvability is preserved]
-- **If players attempt an unexpected but reasonable action**: [Fair adjudication rule aligned with scene constraints]
+## 5. DM Guidance & Anti-Soft-Lock Fallbacks
+- **Early wrong accusation**: [Neutral DM response]
+- **Player withholds key secret or blocks search**: [Exact round and public fallback trigger preserving solvability]
+- **Unexpected reasonable action**: [Fair adjudication within scene rules]
 
-## 6. Pre-Climax DM Audit Checklist (Penultimate Round — Fixes F5)
-Before opening the final vote/decision, the DM privately checks off the following essential evidence gates:
-
-| Essential Deduction Gate | Supporting Clue(s) | Found by Players? | Fallback Trigger Before Final Vote (If Still Missing) |
+## 6. Pre-Climax DM Audit Checklist (Penultimate Round)
+| Essential Deduction Gate | Supporting Clue(s) | Found? | Fallback Before Final Vote If Missing |
 |---|---|---|---|
-| `[Core Fact 1 / Threshold]` | `[C02, C07]` | `[ ] Yes / [ ] No` | `[Specific public prompt/printout DM releases before climax]` |
-| `[Rebuttal of Red Herring 1]` | `[C09]` | `[ ] Yes / [ ] No` | `[Optional nudge or open question announced without spoiling]` |
+| `[Core Fact / Quantitative Threshold]` | `[C02, C07]` | `[ ] Yes / [ ] No` | `[Public prompt/printout DM releases]` |
 
-- **Public Pre-Vote Announcement**: Summarize the open final decisions, voting/commitment rules, and remaining time limit without hinting at the correct answer.
+## 7. Red-Herring Reconciliation Table (DM Only)
+Every `R`-card promised here **must** exist as a real card in Section 3 and be rebutted by an **actual player-facing card quote**:
 
-## 7. Red-Herring Reconciliation Table (DM Only — Fixes F5 & F7)
-| Red Herring ID | False Inference Invited | Exact Disproving / Reframing Clue(s) | Why Raw Card Text Remains 100% True Under Canonical Truth |
+| Red Herring ID | False Inference Invited | Rebutting Player-Facing Clue(s) & Exact Supporting Fact | Why Raw Text Stays 100% True |
 |---|---|---|---|
-| `R01` | `[Suspect / false theory]` | `[C06, C10]` | `[Exact factual explanation]` |
+| `R01` | `[Suspect / false theory]` | `[C06: exact quote/fact that disproves it]` | `[Canonical explanation]` |
 
-## 8. Priority-Ordered Deterministic Ending Decision Tree (MECE — Fixes F7)
+## 8. Single-Source Priority-Ordered Ending Decision Tree (MECE — Fixes F7)
+> **Single Source of Truth Rule**: Evaluate **Priorities 1 -> 4 strictly top-to-bottom**. The **first matching rule wins**. Do **not** append a second manual lookup table. Every threshold here (votes, badges, volunteers, evidence) must match all clue cards verbatim.
 
-- **Eligible Voters / Decision Makers**: [e.g., All `N` players (including culprit) / Specify exact rules for votes or volunteer commitments]
-- **Quorum / Majority & Tie Rule**: [e.g., Strict majority = `ceil((N+1)/2)` votes; any tie (`2–2`, `2–2–1`, `3–3`) or lack of majority counts as `No Majority / Split`]
-- **Complete Reasoning Standard**: [Exact checklist of 2–3 verifiable facts required for "Complete Reasoning"; missing any item counts as `Incomplete Reasoning`]
-- **Prerequisite Alignment**: Every threshold stated here (badges, votes, evidence custody) must match all clue cards verbatim—no undocumented exceptions.
+- **Eligible Voters / Decision Makers**: [e.g., All `N` players; state exact rule if cooperative commitment is used]
+- **Majority & Tie/Split Rule**: [Strict majority = `ceil((N+1)/2)`; any tie (`2–2`, `2–2–1`, `3–3`) or lack of majority evaluates as `Split / No Majority` and falls directly into the Priority row specified below — never require an accusation that nobody made]
+- **Partial Commitment Rule** *(if cooperative action exists)*: [Explicitly state which Priority row triggers if fewer than required players volunteer]
+- **Complete Reasoning Standard**: [Exact 2–3 verifiable facts required; missing any item = `Incomplete Reasoning`]
 
-Evaluate the rules below **strictly in order from Priority 1 to Priority 4**. The **first matching rule wins** (guaranteeing zero overlaps and zero gaps):
-
-| Priority | Ending Name | Exact Trigger Condition (Observable) | Outcome Summary |
+| Priority | Ending Name | Exact First-Match Condition (Observable) | Outcome Summary |
 |---:|---|---|---|
-| **1** | `[Ending 1 — e.g., Suppression / Premature Purge / Bad Ending]` | `[e.g., Majority adopts cover-up pact OR player executes purge before climax — takes precedence over accusation]` | `[Consequence]` |
-| **2** | `[Ending 2 — True / Optimal Ending]` | `[No Priority 1 trigger AND majority accuses True Culprit / commits required action AND provides Complete Reasoning AND secures required evidence]` | `[Consequence]` |
-| **3** | `[Ending 3 — Partial / Compromise Ending]` | `[No Priority 1 trigger AND (majority accuses True Culprit with Incomplete Reasoning/missing evidence OR vote is Split/Tied without Priority 1 pact)]` | `[Consequence]` |
-| **4 (Fallback)** | `[Ending 1 or 4 — Wrongful Accusation / Catch-All Fallback]` | `[All remaining valid states — e.g., majority accuses ANY innocent player (named decoy or unlisted innocent) without Priority 1 trigger]` | `[Consequence]` |
+| **1** | `[Ending 1 — Override / Suppression / Premature Purge]` | `[e.g., Majority adopts cover-up pact OR purge triggered — overrides accusation and splits]` | `[Outcome]` |
+| **2** | `[Ending 2 — True / Optimal Ending]` | `[Not P1 AND majority accuses True Culprit (or full required commitment) AND Complete Reasoning AND required evidence secured]` | `[Outcome]` |
+| **3** | `[Ending 3 — Partial / Compromise Ending]` | `[Not P1 AND (majority accuses True Culprit with Incomplete Reasoning/missing evidence OR Split/Tied vote OR partial commitment)]` | `[Outcome]` |
+| **4 (Catch-All)** | `[Ending 4 / Failure — Wrongful Accusation / Fallback]` | `[All remaining valid states not matched by P1–P3 — including majority accusing ANY innocent player (named decoy or unlisted)]` | `[Outcome]` |
 
-### Decision-State Coverage Audit Table (Verify Zero Gaps & Zero Overlaps)
-| Accusation / Commitment State | Evidence Preserved + Complete Reasoning | Evidence Preserved + Incomplete Reasoning | Evidence Suppressed / Cover-Up Pact |
+## 9. Boolean-Aligned Personal Objective Scoring Matrix
+Define each objective as a **concrete Boolean condition** on observable outcomes, and verify every `P1 / P2 / P3 / P4` ruling obeys that exact condition (no contradictions such as scoring "no staff punished" as `PASS` under an ending that arrests staff):
+
+| Character (Full Name) | Primary & Secondary Objectives | Observable Boolean Win Condition | Strict Ruling (`P1 / P2 / P3 / P4`) |
 |---|---|---|---|
-| **Majority on True Target** | `[Single Ending]` | `[Single Ending]` | `[Single Ending]` |
-| **Majority on Named Decoy Suspect** | `[Single Ending]` | `[Single Ending]` | `[Single Ending]` |
-| **Majority on Any Unlisted Innocent** | `[Single Ending]` | `[Single Ending]` | `[Single Ending]` |
-| **Split / Tied Vote (or Partial Commitment)** | `[Single Ending]` | `[Single Ending]` | `[Single Ending]` |
-
-## 9. Complete Personal Objective Scoring Matrix
-Every character's primary and secondary objectives must have unambiguous Pass/Fail rules across **every** ending listed in Section 8 (including partial/fallback outcomes):
-
-| Character | Primary & Secondary Objectives | Observable Pass Condition | Result Under Each Ending (`P1 / P2 / P3 / P4`) |
-|---|---|---|---|
-| `[Name]` | `1. ...` / `2. ...` | `[Concrete check]` | `P1: ...; P2: ...; P3: ...; P4: ...` |
+| `[Full Name]` | `1. ...` / `2. ...` | `1: [Boolean check]; 2: [Boolean check]` | `P1: ...; P2: ...; P3: ...; P4: ...` |
